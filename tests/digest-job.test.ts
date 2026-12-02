@@ -64,4 +64,34 @@ describe("digest job failures", () => {
     expect(result.failureDetails[0]).toContain("[链接已省略]");
     expect(result.failureDetails[0]).not.toContain("secret-id");
   });
+
+  test("throws when every subscribed feed fails instead of succeeding silently", async () => {
+    let storageWrites = 0;
+    const context = {
+      ...contextWith(async () => ({ text: "unused" })),
+      network: {
+        fetch: async () => {
+          throw new Error("The destination does not resolve exclusively to public addresses.");
+        },
+      },
+      storage: {
+        get: async () => null,
+        set: async () => { storageWrites += 1; },
+      },
+    } as unknown as PluginContext;
+
+    await expect(runCategoryDigestJob(context)).rejects.toThrow(/全部 \d+ 个 RSS 订阅源抓取失败.*public addresses/);
+    expect(storageWrites).toBe(0);
+  });
+
+  test("succeeds without error when feeds load cleanly but no articles fall within the digest window", async () => {
+    const staleRss = `<?xml version="1.0"?><rss version="2.0"><channel><item><title>Old</title><link>https://example.com/old</link><pubDate>Mon, 01 Jan 2024 00:00:00 GMT</pubDate><description>Old</description></item></channel></rss>`;
+    const context = {
+      ...contextWith(async () => ({ text: "unused" })),
+      network: { fetch: async () => new Response(staleRss, { status: 200 }) },
+    } as unknown as PluginContext;
+
+    const result = await runCategoryDigestJob(context);
+    expect(result).toEqual({ created: 0, updated: 0, failed: 0, failureDetails: [] });
+  });
 });

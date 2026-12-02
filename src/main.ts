@@ -165,21 +165,59 @@ export const runCategoryDigestJob = async (context: PluginContext): Promise<Dige
 
   const sources = selectSources(state.selectedCategoryIds, await loadSubscriptions(context));
   const fetched = await mapLimit(sources, 3, (source) => fetchFeed(context, source));
-  state = mergeArticles(state, fetched.flatMap((result) => result.status === "fulfilled" ? result.value : []), new Set(sources.map((source) => source.id)));
+  const succeededArticles: Article[] = [];
+  const categorySuccessCount = new Map<string, number>();
+  const categoryFailures = new Map<string, unknown[]>();
+  let totalSucceededSources = 0;
+  let firstFetchFailure: unknown = null;
+  sources.forEach((source, index) => {
+    const result = fetched[index];
+    if (!result) return;
+    if (result.status === "fulfilled") {
+      totalSucceededSources += 1;
+      categorySuccessCount.set(source.categoryId, (categorySuccessCount.get(source.categoryId) ?? 0) + 1);
+      succeededArticles.push(...result.value);
+    } else {
+      if (firstFetchFailure === null) firstFetchFailure = result.reason;
+      const failures = categoryFailures.get(source.categoryId) ?? [];
+      failures.push(result.reason);
+      categoryFailures.set(source.categoryId, failures);
+    }
+  });
+  if (sources.length > 0 && totalSucceededSources === 0) {
+    const sample = failureMessage(firstFetchFailure);
+    console.error("EdgeEver RSS feed refresh failed for all sources.", {
+      sourceCount: sources.length,
+      sampleError: firstFetchFailure,
+    });
+    throw new Error(`全部 ${sources.length} 个 RSS 订阅源抓取失败（例如：${sample}）。请检查网络连接或代理设置。`);
+  }
+  state = mergeArticles(state, succeededArticles, new Set(sources.map((source) => source.id)));
   state.refreshedAt = new Date().toISOString();
   await context.storage.set(STATE_KEY, state);
 
   const generatedAt = new Date();
   const dateKey = digestDateKey(generatedAt);
-  const pending = categories.flatMap((category) => {
-    const articles = recentCategoryArticles(state.articles, category.id, generatedAt, preferences.digestMaxArticles, preferences.digestWindowHours)
-      .map((article) => applyHeadlineTranslation(article, state.aiReadings[article.id]?.headlineTranslation, preferences.translationTarget));
-    return articles.length ? [{ category, articles }] : [];
-  });
   let created = 0;
   let updated = 0;
   let failed = 0;
   const failureDetails: string[] = [];
+  const pending = categories.flatMap((category) => {
+    const articles = recentCategoryArticles(state.articles, category.id, generatedAt, preferences.digestMaxArticles, preferences.digestWindowHours)
+      .map((article) => applyHeadlineTranslation(article, state.aiReadings[article.id]?.headlineTranslation, preferences.translationTarget));
+    if (articles.length) return [{ category, articles }];
+    const failures = categoryFailures.get(category.id) ?? [];
+    if (failures.length > 0 && (categorySuccessCount.get(category.id) ?? 0) === 0) {
+      failed += 1;
+      failureDetails.push(`${category.name} · 抓取订阅源：全部 ${failures.length} 个订阅源失败（${failureMessage(failures[0])}）`);
+      console.error("EdgeEver RSS category feed refresh failed for all sources.", {
+        category: category.id,
+        sourceCount: failures.length,
+        sampleError: failures[0],
+      });
+    }
+    return [];
+  });
 
   for (const item of pending) {
     let stage = "AI 生成";

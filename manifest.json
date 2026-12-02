@@ -2,7 +2,7 @@
   "type": "plugin",
   "id": "org.edgeever.plugins.ai-rss",
   "name": "EdgeEver AI RSS",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "apiVersion": "2",
   "settingsUi": "host",
   "description": "AI-generated daily digests from curated RSS and Atom feeds, saved directly to EdgeEver notes.",
@@ -14,7 +14,7 @@
       "description": "厳選した RSS / Atom フィードから AI が毎日のダイジェストを生成し、EdgeEver のノートに直接保存します。"
     }
   },
-  "author": "EdgeEver",
+  "author": "tianma-if",
   "entry": "./main.js",
   "platforms": ["web", "desktop"],
   "settings": {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.5 — 2026-12-02
+
+- 将插件 manifest 中的作者字段统一为 `tianma-if`，与待办任务官方插件保持一致。
+- Standardize the plugin manifest `author` field to `tianma-if` to match the official Tasks plugin.
+
 ## 0.6.4 — 2026-12-02
 
 - 当所有已选 RSS 订阅源均抓取失败时，不再静默跳过日报生成，改为明确报错并保留已有刷新时间，便于排查网络或代理问题。

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.4 — 2026-12-02
+
+- 当所有已选 RSS 订阅源均抓取失败时，不再静默跳过日报生成，改为明确报错并保留已有刷新时间，便于排查网络或代理问题。
+- 优化日报信源链接标签格式，避免含点号扩展名样式的名称（如 arXiv cs.AI）在 EdgeEver 中被误识别为可下载附件。
+- Surface an explicit error instead of succeeding silently when every subscribed RSS feed fails to fetch, while preserving the previous refresh timestamp for easier network and proxy troubleshooting.
+- Disambiguate digest source link labels so names ending like file extensions (such as arXiv cs.AI) are not displayed as downloadable attachments in EdgeEver.
+
 ## 0.6.3 — 2026-10-02
 
 - 移除分类日报生成结果弹窗，避免成功或部分订阅源读取失败时打断阅读。

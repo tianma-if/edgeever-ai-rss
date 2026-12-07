@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.6 — 2026-12-07
+
+- 自动剥离 AI 返回日报正文最外层的 Markdown 代码围栏，兼容桌面端外部本机 Agent (ACP) 输出格式。
+- 更新未配置 AI 时的提示文案及中英文说明，明确支持桌面端本机 Agent (ACP)。
+- Strip an outer Markdown code fence when AI wraps the entire digest body, improving compatibility with desktop local ACP agents.
+- Update the unconfigured-AI error message and bilingual docs to clarify support for desktop local ACP agents.
+
 ## 0.6.5 — 2026-12-02
 
 - 将插件 manifest 中的作者字段统一为 `tianma-if`，与待办任务官方插件保持一致。

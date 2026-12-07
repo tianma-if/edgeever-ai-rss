@@ -4,7 +4,7 @@
 
 An official plugin for [EdgeEver](https://github.com/tianma-if/edgeever).
 
-An AI-first RSS and Atom digest plugin for EdgeEver. It uses the default AI provider configured in your workspace to organize curated feeds into topic digests saved directly as notes.
+An AI-first RSS and Atom digest plugin for EdgeEver. It uses the default AI provider configured in your workspace—or the selected local ACP agent on Desktop when Local Agent (ACP) mode is active—to organize curated feeds into topic digests saved directly as notes.
 
 ## Features
 
@@ -16,7 +16,7 @@ An AI-first RSS and Atom digest plugin for EdgeEver. It uses the default AI prov
 - Offers an explicitly opt-in desktop schedule at any whole hour in the device timezone. It is off by default, explains the per-topic AI usage before activation, and can be paused at any time.
 - Uses EdgeEver's official declarative plugin settings page for topics, automatic digest time, digest window, and per-category article limits. Each topic exposes a small source entry; EdgeEver shows the bundled source names and site domains as a list, and owns layout, validation, responsive behavior, and save feedback.
 - Registers no standalone reader page. Manual and scheduled digests are written directly to a workspace notebook, reusing a valid previous target or falling back to the first notebook.
-- Keeps provider configuration, models, and credentials entirely within EdgeEver.
+- Keeps provider configuration, models, local agents, and credentials entirely within EdgeEver.
 
 ## Subscriptions
 

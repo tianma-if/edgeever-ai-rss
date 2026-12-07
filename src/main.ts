@@ -156,7 +156,7 @@ export const runCategoryDigestJob = async (context: PluginContext): Promise<Dige
   const notebookId = notebook.id;
   state.selectedNotebookId = notebookId;
 
-  if (!(await context.ai.status()).configured) throw new Error("请先在 EdgeEver 工作区中配置默认 AI 模型。");
+  if (!(await context.ai.status()).configured) throw new Error("请先在 EdgeEver 工作区中配置默认 AI 模型，或在桌面端选择可用的本机 Agent。");
 
   const preferences = await loadReaderPreferences(context);
   state.selectedCategoryIds = preferences.selectedCategoryIds;

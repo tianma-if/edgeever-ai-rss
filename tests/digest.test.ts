@@ -104,6 +104,12 @@ describe("category digest", () => {
     const cleaned = renderDigestBody("> 💡 **今日速览**：行业重要更新。\n\n---\n\n## 01 | 重要更新", [article()]);
     expect(cleaned).not.toContain("今日速览");
     expect(cleaned).toContain("## 01 | 重要更新");
+
+    // Strip an outer Markdown code fence when an external agent wraps the entire digest
+    const unfenced = renderDigestBody("```markdown\n## 01 | 重要更新\n\n> 🔗 **信源**：〔1〕\n```", [article()]);
+    expect(unfenced).toStartWith("## 01 | 重要更新");
+    expect(unfenced).not.toContain("```");
+    expect(unfenced).toContain("[OpenAI News · 原文](<https://example.com/update>)");
   });
 
   test("renders valid citations with corroborating sources and leaves invalid ones unchanged", () => {

@@ -97,8 +97,14 @@ const sourceLinks = (article: Article): string => [
   ),
 ].join(" · ");
 
+const unwrapOuterMarkdownFence = (value: string): string => {
+  const trimmed = value.trim();
+  const match = trimmed.match(/^```(?:markdown|md)?[ \t]*\r?\n([\s\S]*?)\r?\n```$/i);
+  return match ? match[1]!.trim() : trimmed;
+};
+
 export const renderDigestBody = (markdown: string, articles: Article[]): string => {
-  const stripped = markdown
+  const stripped = unwrapOuterMarkdownFence(markdown)
     .replace(/^>\s*💡\s*\*\*?今日速览\*?\*?.*?(?:\n\s*---\s*(?:\n|$)|(?=\n\s*##\s*\d+))/s, "")
     .trimStart();
   const normalized = stripped

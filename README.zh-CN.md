@@ -4,7 +4,7 @@
 
 这是 [EdgeEver](https://github.com/tianma-if/edgeever) 官方插件。
 
-以 AI 为核心的 EdgeEver RSS / Atom 日报插件。它使用 EdgeEver 工作区已经配置的默认 AI Provider，将精选订阅按主题整理成日报并直接保存为笔记。
+以 AI 为核心的 EdgeEver RSS / Atom 日报插件。它使用 EdgeEver 工作区配置的默认 AI Provider（或在桌面端「本机 Agent (ACP)」模式下跟随所选本机 Agent），将精选订阅按主题整理成日报并直接保存为笔记。
 
 ## 功能
 
@@ -16,7 +16,7 @@
 - 可由用户明确开启桌面端自动日报，并按设备时区从 24 个整点中选择生成时间；默认关闭，界面会在启用前说明 AI 调用方式，也可随时暂停。
 - 通过 EdgeEver 官方声明式插件设置页统一配置订阅主题、自动日报时间、日报时间范围和单分类文章上限；每个主题提供「查看信源」入口，由 EdgeEver 以列表展示其内置信源名称与站点域名，布局、校验、响应式与保存状态由 EdgeEver 统一提供。
 - 不注册独立阅读页面；手动或自动生成的日报直接写入工作区笔记本，优先沿用已有目标笔记本，否则使用首个笔记本。
-- Provider、模型和凭据完全由 EdgeEver 管理。
+- Provider、模型、本机 Agent 与凭据完全由 EdgeEver 管理。
 
 ## 订阅源
 
